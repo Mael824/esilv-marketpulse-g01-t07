@@ -7,9 +7,6 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.bloomberg_provider import (fetch_raw_bloomberg_history, normalize_bloomberg_history)
-
-
 from providers.bloomberg_provider import (
     ACCESS_MODE,
     fetch_bloomberg_prices,

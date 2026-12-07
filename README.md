@@ -259,7 +259,7 @@ The Bloomberg field mapping is documented in:
 
 ## Environment Constraints
 
-The application was tested on Windows with Python 3.13.
+The application was tested on Windows with Python 3.14.2 in a GitHub Codespace (Linux).
 
 Python and the dependencies listed in `requirements.txt` must be installed before running the application.
 
