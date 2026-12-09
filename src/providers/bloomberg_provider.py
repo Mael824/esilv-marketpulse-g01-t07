@@ -9,10 +9,7 @@ BLOOMBERG_IDENTIFIERS = {
 }
 
 SAMPLE_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "data"
-    / "sample"
-    / "bloomberg_reference_sample.json"
+    Path(__file__).resolve().parents[2] / "data" / "sample" / "bloomberg_reference_sample.json"
 )
 
 
@@ -25,13 +22,9 @@ def fetch_raw_bloomberg_history(identifier, start_date=None, end_date=None):
         if series["provider_identifier"] == identifier:
             observations = series["observations"]
             if start_date is not None:
-                observations = [
-                    o for o in observations if o["observation_date"] >= start_date
-                ]
+                observations = [o for o in observations if o["observation_date"] >= start_date]
             if end_date is not None:
-                observations = [
-                    o for o in observations if o["observation_date"] <= end_date
-                ]
+                observations = [o for o in observations if o["observation_date"] <= end_date]
             return observations
 
     raise ValueError(f"No approved sample series for {identifier}")
