@@ -36,3 +36,10 @@ def test_calculate_period_return_zero_price():
 
 def test_calculate_relative_performance():
     assert calculate_relative_performance(10.0, 4.0) == pytest.approx(6.0)
+
+
+def test_calculate_average_close():
+    from analytics import calculate_average_close
+
+    prices = [{"close": 100}, {"close": 120}]
+    assert calculate_average_close(prices) == pytest.approx(110.0)
