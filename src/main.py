@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -7,14 +7,10 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.bloomberg_provider import (fetch_raw_bloomberg_history, normalize_bloomberg_history)
-
-
 from providers.bloomberg_provider import (
     ACCESS_MODE,
     fetch_bloomberg_prices,
 )
-
 
 DATA_DIR = Path("data/sample")
 
@@ -110,15 +106,26 @@ def main():
     print()
 
     print("Relative performance")
-    print(f"{instrument['ticker']} vs {benchmark['ticker']} : {snapshot['relative_performance']:+.2f} percentage points")
+    print(
+        f"{instrument['ticker']} vs {benchmark['ticker']} : "
+        f"{snapshot['relative_performance']:+.2f} percentage points"
+    )
     print()
 
     instrument_base_100 = snapshot["instrument_base_100"]
     benchmark_base_100 = snapshot["benchmark_base_100"]
 
     print("Base 100")
-    print(f"{instrument['ticker']} : {instrument_base_100[0]['value']:.2f} -> {instrument_base_100[-1]['value']:.2f}")
-    print(f"{benchmark['ticker']} : {benchmark_base_100[0]['value']:.2f} -> {benchmark_base_100[-1]['value']:.2f}")
+    print(
+        f"{instrument['ticker']} : "
+        f"{instrument_base_100[0]['value']:.2f} -> "
+        f"{instrument_base_100[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark['ticker']} : "
+        f"{benchmark_base_100[0]['value']:.2f} -> "
+        f"{benchmark_base_100[-1]['value']:.2f}"
+    )
 
 
 if __name__ == "__main__":
