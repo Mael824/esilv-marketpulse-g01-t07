@@ -439,3 +439,20 @@ The common CORE does not require Docker, GitHub Actions, Kubernetes, advanced CI
 **School:** ESILV - A4
 
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+
+## Continuous Integration (CI)
+
+The project uses GitHub Actions to automatically check code quality and run tests.
+
+- Ruff checks code quality and formatting.
+- Pytest runs the unit tests.
+- The Release workflow automatically creates version tags after successful CI checks.
+
+The version depends on the commit message:
+
+- `feat:` creates a MINOR version.
+- `fix:` creates a PATCH version.
+- `feat!:` creates a MAJOR version.
+- `docs:` does not create a new version.
+
