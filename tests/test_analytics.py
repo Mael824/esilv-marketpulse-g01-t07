@@ -43,3 +43,17 @@ def test_calculate_average_close():
 
     prices = [{"close": 100}, {"close": 120}]
     assert calculate_average_close(prices) == pytest.approx(110.0)
+
+
+def test_calculate_average_close_single_element():
+    from analytics import calculate_average_close
+
+    prices = [{"close": 100}]
+    assert calculate_average_close(prices) == pytest.approx(100.0)
+
+
+def test_calculate_average_close_empty():
+    from analytics import calculate_average_close
+
+    with pytest.raises(ValueError):
+        calculate_average_close([])
