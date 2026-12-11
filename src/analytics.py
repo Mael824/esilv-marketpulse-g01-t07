@@ -16,8 +16,14 @@ def align_series(instrument_prices, benchmark_prices):
 
 
 def calculate_period_return(prices):
+    if not prices:
+        raise ValueError("Prices cannot be empty")
+
     first_close = prices[0]["close"]
     last_close = prices[-1]["close"]
+
+    if first_close == 0:
+        raise ZeroDivisionError("First closing price cannot be zero")
 
     return (last_close / first_close - 1) * 100
 
@@ -50,7 +56,3 @@ def calculate_average_close(prices):
         raise ValueError("Prices cannot be empty")
 
     return sum(row["close"] for row in prices) / len(prices)
-
-
-def calculate_price_change(first, last):
-    return last - first
