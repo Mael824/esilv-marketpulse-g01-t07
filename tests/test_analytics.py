@@ -57,3 +57,8 @@ def test_calculate_average_close_empty():
 
     with pytest.raises(ValueError):
         calculate_average_close([])
+
+
+def test_calculate_period_return_empty():
+    with pytest.raises(ValueError):
+        calculate_period_return([])

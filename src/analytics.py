@@ -23,7 +23,7 @@ def calculate_period_return(prices):
     last_close = prices[-1]["close"]
 
     if first_close == 0:
-        raise ValueError("First closing price cannot be zero")
+        raise ZeroDivisionError("First closing price cannot be zero")
 
     return (last_close / first_close - 1) * 100
 
@@ -56,7 +56,3 @@ def calculate_average_close(prices):
         raise ValueError("Prices cannot be empty")
 
     return sum(row["close"] for row in prices) / len(prices)
-
-
-def calculate_price_change(first, last):
-    return last - first
