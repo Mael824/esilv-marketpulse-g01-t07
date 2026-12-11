@@ -456,3 +456,4 @@ The version depends on the commit message:
 - `feat!:` creates a MAJOR version.
 - `docs:` does not create a new version.
 
+The CI pipeline automatically checks code quality and runs unit tests.
