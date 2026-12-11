@@ -50,3 +50,7 @@ def calculate_average_close(prices):
         raise ValueError("Prices cannot be empty")
 
     return sum(row["close"] for row in prices) / len(prices)
+
+
+def calculate_price_change(first, last):
+    return last - first
